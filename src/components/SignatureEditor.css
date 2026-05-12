@@ -1,0 +1,239 @@
+.advanced-tiptap {
+  border: 1px solid var(--slateBorderLight);
+  border-radius: 8px;
+  background: var(--slateSurfaceWhite);
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  overflow: visible; /* Prevent tooltip clipping */
+}
+
+.toolbar-container.single-line {
+  padding: 8px;
+  border-bottom: 1px solid var(--slateBorderLight);
+  background-color: var(--slateSurfaceWhite);
+  border-radius: 8px 8px 0 0;
+  overflow: visible; /* Ensure tooltips are not clipped */
+}
+
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap; /* Changed from nowrap to wrap */
+  overflow: visible; /* Crucial for tooltips to escape */
+}
+
+/* Selectors Styles */
+.toolbar-select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.toolbar-select-wrapper select {
+  appearance: none;
+  background: var(--slateSurfaceWhite);
+  border: 1px solid var(--slateBorderLight);
+  border-radius: 4px;
+  padding: 4px 20px 4px 8px;
+  font-size: 13px;
+  color: var(--slateTextBody);
+  cursor: pointer;
+  min-width: 90px;
+  font-family: inherit;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 6px;
+  pointer-events: none;
+  color: var(--slateTextSubtle);
+}
+
+.font-size-input {
+  display: flex;
+  align-items: center;
+  background: var(--slateSurfaceWhite);
+  border: 1px solid var(--slateBorderLight);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+.font-size-input input {
+  width: 34px;
+  border: none;
+  padding: 4px 0;
+  font-size: 13px;
+  text-align: center;
+  outline: none;
+}
+
+/* Tooltip Styles */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  padding: 6px 10px;
+  background-color: var(--slateSurfaceDarkest);
+  color: var(--slateSurfaceWhite);
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 9999; /* Maximize visibility */
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Buttons Styles */
+.button-group {
+  display: flex;
+  gap: 2px;
+}
+
+.toolbar-row button {
+  background: none;
+  border: 1px solid transparent;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--slateSurfaceDark600);
+  transition: all 0.2s;
+  position: relative; /* Needed for absolute tooltips */
+}
+
+.toolbar-row button:hover {
+  background-color: var(--slateSurfaceSubtle100-hover);
+}
+
+.toolbar-row button.active {
+  background-color: var(--slateSurfaceSubtle100-hover);
+  color: var(--primaryTextDefault);
+}
+
+.divider-v {
+  width: 1px;
+  height: 20px;
+  background-color: var(--slateBorderLight);
+  margin: 0 4px;
+}
+
+/* Color Picker Modal */
+.relative {
+  position: relative;
+}
+
+.color-picker-modal {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--slateSurfaceWhite);
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  z-index: 100;
+  width: 216px; /* Slightly adjusted to fit 7 columns perfectly */
+  box-sizing: border-box;
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 24px); /* Fixed size for cells */
+  gap: 4px;
+  padding: 12px;
+  box-sizing: border-box;
+  justify-content: center; /* Center the grid inside the modal */
+  border-bottom: 1px solid var(--slateSurfaceSubtle100-hover);
+}
+
+.color-cell {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--slateBorderLight) !important;
+  cursor: pointer;
+  padding: 0;
+}
+
+.color-cell:hover {
+  transform: scale(1.1);
+  z-index: 1;
+}
+
+.color-picker-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 14px;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--slateSurfaceWhite);
+  border-radius: 0 0 8px 8px; /* Match modal corners */
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Hanken Grotesk', sans-serif !important; /* Force font */
+  color: var(--slateSurfaceDark600);
+  cursor: pointer;
+  width: auto !important;
+  height: auto !important;
+  padding: 8px 0 !important; /* Remove side padding for edge alignment */
+}
+
+.reset-btn {
+  color: var(--primarySurfaceDefault);
+}
+
+.cancel-btn {
+  color: var(--slateTextSubtle);
+}
+
+/* Editor Content styles */
+.editor-content-wrapper {
+  padding: 16px;
+  min-height: 200px;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.ProseMirror {
+  outline: none;
+}
+
+.ProseMirror p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--slateTextBody);
+  line-height: 1.5;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--slateTextCaption);
+  pointer-events: none;
+  height: 0;
+}
